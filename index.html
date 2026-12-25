@@ -1,0 +1,1064 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>متابع لوتو العراق 29</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#064e3b" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="لوتو 29" />
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-2: #38bdf8;
+      --amber: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #064e3b, #0f172a);
+      border-bottom: 1px solid var(--border);
+      padding: 20px;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 20px; }
+    header .container { padding-top: 0; padding-bottom: 0; }
+    h1 { margin: 0 0 6px; font-size: 1.5rem; }
+    .sub { color: #cbd5e1; font-size: 0.95rem; }
+    .header-flex {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .install-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+    }
+    .safari-hint {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      color: #e2e8f0;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .safari-hint.show { display: block; }
+    .update-banner {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid var(--accent);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .update-banner.show { display: flex; }
+    .update-banner-text {
+      font-size: 0.9rem;
+      color: #ecfdf5;
+      font-weight: 600;
+    }
+    .update-btn {
+      background: var(--accent);
+      color: #052e16;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    h2 { margin: 0 0 12px; font-size: 1.1rem; color: var(--accent-2); }
+    label { display: block; font-size: 0.85rem; color: var(--muted); margin-bottom: 4px; }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      margin-bottom: 10px;
+      font-size: 0.95rem;
+    }
+    .row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .row > * { flex: 1 1 120px; }
+    button {
+      cursor: pointer;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 14px;
+      font-weight: 600;
+      font-size: 0.92rem;
+      background: var(--accent);
+      color: #052e16;
+    }
+    button.secondary { background: #334155; color: var(--text); }
+    button.danger { background: var(--danger); color: #fff; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+    .balls { display: flex; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+    .ball {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem;
+      background: #0f172a; border: 1px solid var(--accent-2); color: var(--text);
+    }
+    .ball.hit { background: var(--accent); color: #052e16; border-color: var(--accent); }
+    .picker-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 7px;
+      margin: 10px 0 12px;
+    }
+    .pick-btn {
+      padding: 8px 0;
+      border-radius: 999px;
+      background: var(--card-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+    .pick-btn.selected {
+      background: var(--accent);
+      color: #052e16;
+      border-color: var(--accent);
+    }
+    .stats-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .kpi {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--muted); }
+    .kpi-val { font-size: 1.2rem; font-weight: 800; margin-top: 2px; }
+    .ratio-bar {
+      display: flex;
+      height: 16px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+    }
+    .ratio-even { background: var(--accent-2); transition: width 0.25s ease; }
+    .ratio-odd { background: var(--amber); transition: width 0.25s ease; }
+    .chart-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    svg.freq-chart {
+      width: 100%;
+      min-width: 720px;
+      height: 240px;
+      display: block;
+    }
+    .freq-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .freq-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px;
+      text-align: center;
+    }
+    .freq-box.top { border-color: var(--accent); }
+    .freq-num { font-weight: 800; color: var(--accent-2); }
+    .freq-count { font-size: 0.82rem; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+    th, td { border-bottom: 1px solid var(--border); padding: 8px; text-align: right; }
+    th { color: var(--muted); font-weight: 600; }
+    .notice { font-size: 0.85rem; color: var(--muted); margin-top: 8px; }
+    .notice.ok { color: #6ee7b7; }
+    .notice.err { color: #fca5a5; }
+    .badge {
+      display: inline-block; padding: 2px 8px; border-radius: 999px;
+      font-size: 0.78rem; background: rgba(16, 185, 129, 0.18); color: #6ee7b7;
+    }
+    .badge.warn { background: rgba(245, 158, 11, 0.18); color: #fcd34d; }
+    .badge.muted { background: rgba(148, 163, 184, 0.16); color: #cbd5e1; }
+    .inline-check {
+      display: flex; align-items: center; gap: 6px;
+      font-size: 0.85rem; color: var(--text); margin-bottom: 10px;
+    }
+    .inline-check input { width: auto; margin: 0; }
+    .sw-meta-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .sw-version-pill {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--accent-2);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-flex">
+        <div>
+          <h1>متابع لوتو العراق الخيري — لوتو 29</h1>
+          <div class="sub">مزامنة من ملف خلفي، إشعارات وتذكيرات، محفظة تذاكر، لوحة اختيار 1–29، ورسوم بيانية</div>
+        </div>
+        <button type="button" id="installPwaBtn" class="install-btn" hidden>تثبيت التطبيق</button>
+      </div>
+      <div id="safariInstallHint" class="safari-hint" role="note">
+        لتثبيت التطبيق على Safari: اضغط زر <strong>المشاركة</strong> (مربع بسهم للأعلى) ثم اختر <strong>إضافة إلى الشاشة الرئيسية</strong>.
+      </div>
+      <div id="swUpdateBanner" class="update-banner" role="status" aria-live="polite">
+        <span class="update-banner-text">تتوفر نسخة محدثة من التطبيق (Service Worker).</span>
+        <button type="button" id="reloadUpdateBtn" class="update-btn">إعادة تحميل لتطبيق التحديث</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="grid">
+      <section class="card">
+        <h2>المزامنة الخلفية والإشعارات</h2>
+        <label for="feedUrl">رابط ملف JSON الناتج من الخدمة الخلفية</label>
+        <input id="feedUrl" type="text" value="./latest-draws.json" />
+        <div class="row" style="margin-bottom:10px;">
+          <button type="button" id="syncFeedBtn">جلب ودمج الآن</button>
+          <button type="button" class="secondary" id="reqPermBtn">تفعيل إذن الإشعارات</button>
+          <button type="button" class="secondary" id="testNotifBtn">إشعار تجريبي</button>
+        </div>
+        <label class="inline-check">
+          <input type="checkbox" id="reminderChk" checked />
+          تذكير بمواعيد السحب (الاثنين والخميس 20:50 بتوقيت بغداد أثناء فتح التطبيق)
+        </label>
+        <label class="inline-check">
+          <input type="checkbox" id="matchAlertChk" checked />
+          تنبيه عند دمج سحبة جديدة تحقق 3+ تطابقات في المحفظة
+        </label>
+        <div id="syncStatus" class="notice">حالة الإشعارات: غير محددة بعد.</div>
+        <div class="sw-meta-row">
+          <span>إصدار Service Worker الحالي: <span id="swVersionBadge" class="sw-version-pill">غير نشط</span></span>
+          <button type="button" id="checkUpdateBtn" class="secondary" style="padding:6px 12px;font-size:0.84rem;">فحص التحديث يدوياً</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>إضافة سحبة جديدة</h2>
+        <form id="drawForm">
+          <div class="row">
+            <div>
+              <label for="drawNo">رقم السحبة</label>
+              <input id="drawNo" type="number" min="1" step="1" required placeholder="مثال: 440" />
+            </div>
+            <div>
+              <label for="drawDate">التاريخ</label>
+              <input id="drawDate" type="date" required />
+            </div>
+          </div>
+          <label for="drawNums">6 أرقام من 1 إلى 29 (مفصولة بفاصلة أو مسافة)</label>
+          <input id="drawNums" type="text" required placeholder="مثال: 3, 13, 16, 19, 20, 25" />
+          <label for="jackpot">الجائزة الكبرى (اختياري)</label>
+          <input id="jackpot" type="text" placeholder="مثال: 110,000,000 د.ع" />
+          <button type="submit">حفظ السحبة وفحص المحفظة</button>
+        </form>
+        <div id="drawFormStatus" class="notice">الأرقام العشوائية مستقلة إحصائياً، وهذه الأداة لأغراض التنظيم والتحليل فقط.</div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>مولّد أرقام وفحص سريع</h2>
+      <label for="mode">نمط التوليد</label>
+      <select id="mode">
+        <option value="random">عشوائي كامل (6 من 29)</option>
+        <option value="balanced">متوازن (3 من 1–15 و 3 من 16–29)</option>
+        <option value="hot">يميل للأكثر تكراراً (لا يزيد فرصة الفوز)</option>
+      </select>
+      <div class="row" style="margin-bottom: 10px;">
+        <button type="button" id="genBtn">توليد أرقام</button>
+        <button type="button" class="secondary" id="useGenInPickerBtn">نقل للوحة الاختيار</button>
+        <button type="button" class="secondary" id="checkBtn">فحص ضد السجل</button>
+      </div>
+      <div id="genBalls" class="balls"></div>
+      <div id="checkResult" class="notice"></div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="align-items: center; justify-content: space-between;">
+        <h2 style="margin: 0;">لوحة اختيار التذكرة بالنقر (1–29) — <span id="pickedCount">0</span>/6</h2>
+        <button type="button" class="secondary" id="clearPickerBtn" style="flex:0 0 auto;">مسح الاختيار</button>
+      </div>
+      <div id="pickerGrid" class="picker-grid"></div>
+      <div class="row">
+        <div>
+          <label for="ticketLabel">اسم أو ملاحظة للتذكرة (اختياري)</label>
+          <input id="ticketLabel" type="text" placeholder="مثال: تذكرة الخميس - عائلية" />
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button type="button" id="saveTicketBtn" disabled style="width:100%;">حفظ التذكرة في المحفظة</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="align-items: center; justify-content: space-between;">
+        <h2 style="margin: 0;">محفظة التذاكر المحفوظة (فحص تلقائي) — <span id="walletCount">0</span></h2>
+        <button type="button" class="danger" id="clearWalletBtn" style="flex:0 0 auto;">تفريغ المحفظة</button>
+      </div>
+      <div style="overflow-x: auto; margin-top: 10px;">
+        <table>
+          <thead>
+            <tr>
+              <th>التذكرة</th>
+              <th>الأرقام</th>
+              <th>أفضل تطابق تاريخي</th>
+              <th>سحبات 3+ مطابقات</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="walletBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>إحصائية الزوجي والفردي</h2>
+      <div class="stats-kpis">
+        <div class="kpi"><div class="kpi-label">الأرقام الزوجية</div><div class="kpi-val" id="evenSummary" style="color: var(--accent-2);">0 (0%)</div></div>
+        <div class="kpi"><div class="kpi-label">الأرقام الفردية</div><div class="kpi-val" id="oddSummary" style="color: var(--amber);">0 (0%)</div></div>
+        <div class="kpi"><div class="kpi-label">متوسط الزوجي / السحبة</div><div class="kpi-val" id="evenAvg">0.0</div></div>
+        <div class="kpi"><div class="kpi-label">متوسط الفردي / السحبة</div><div class="kpi-val" id="oddAvg">0.0</div></div>
+      </div>
+      <div class="ratio-bar">
+        <div id="evenBar" class="ratio-even" style="width: 50%;"></div>
+        <div id="oddBar" class="ratio-odd" style="width: 50%;"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="row" style="align-items: center; justify-content: space-between;">
+        <h2 style="margin: 0;">الرسم البياني لتكرار الأرقام (1–29) — <span id="drawsCount">0</span> سحبة</h2>
+        <div class="row" style="flex: 0 0 auto; align-items: center;">
+          <label class="inline-check">
+            <input type="checkbox" id="mergeImportChk" checked />
+            دمج عند الاستيراد
+          </label>
+          <button type="button" class="secondary" id="exportBtn">تصدير JSON</button>
+          <button type="button" class="secondary" id="importTrigger">استيراد JSON</button>
+          <button type="button" class="danger" id="resetDefaultBtn">استعادة العيّنة (430–440)</button>
+          <input type="file" id="importFile" accept=".json,application/json" hidden />
+        </div>
+      </div>
+      <div id="importStatus" class="notice"></div>
+      <div class="chart-wrap" style="margin-top: 10px;">
+        <svg id="freqChart" class="freq-chart" viewBox="0 0 870 240" role="img" aria-label="رسم بياني لتكرار الأرقام"></svg>
+      </div>
+      <div id="freqGrid" class="freq-grid"></div>
+    </section>
+
+    <section class="card">
+      <h2 style="margin: 0 0 10px;">سجل السحوبات (<span id="filteredCount">0</span> / <span id="totalDrawsLabel">0</span>)</h2>
+      <div class="row">
+        <div>
+          <label for="searchInput">بحث برقم السحبة أو التاريخ أو الجائزة</label>
+          <input id="searchInput" type="search" placeholder="مثال: 439 أو 2026-12" />
+        </div>
+        <div>
+          <label for="filterNum">تصفية برقم محدد (1–29)</label>
+          <select id="filterNum"><option value="">الكل</option></select>
+        </div>
+        <div>
+          <label for="filterParity">تصفية حسب الزوجي/الفردي</label>
+          <select id="filterParity">
+            <option value="all">الكل</option>
+            <option value="even-heavy">زوجي أكثر (4+)</option>
+            <option value="odd-heavy">فردي أكثر (4+)</option>
+            <option value="balanced">متوازن (3/3)</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end;">
+          <button type="button" class="secondary" id="clearFiltersBtn" style="width:100%;">إعادة ضبط الفلاتر</button>
+        </div>
+      </div>
+      <div style="overflow-x: auto;">
+        <table>
+          <thead>
+            <tr>
+              <th>السحبة</th>
+              <th>التاريخ</th>
+              <th>الأرقام</th>
+              <th>زوجي / فردي</th>
+              <th>الجائزة الكبرى</th>
+              <th>إجراء</th>
+            </tr>
+          </thead>
+          <tbody id="drawsBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const DRAWS_KEY = "loto29_draws_v1";
+    const WALLET_KEY = "loto29_wallet_v1";
+    const PREFS_KEY = "loto29_prefs_v1";
+    const SEED_DRAWS = [
+      { draw: 440, date: "2026-12-24", numbers: [2, 4, 11, 14, 21, 25] },
+      { draw: 439, date: "2026-12-21", numbers: [3, 13, 16, 19, 20, 25], jackpot: "109,324,762 د.ع" },
+      { draw: 438, date: "2026-12-17", numbers: [6, 11, 17, 21, 22, 29], jackpot: "107,693,822 د.ع" },
+      { draw: 437, date: "2026-12-14", numbers: [2, 4, 5, 15, 23, 24], jackpot: "106,167,454 د.ع" },
+      { draw: 436, date: "2026-12-10", numbers: [3, 10, 19, 24, 25, 29], jackpot: "104,534,046 د.ع" },
+      { draw: 435, date: "2026-12-07", numbers: [1, 11, 12, 21, 25, 26], jackpot: "103,124,366 د.ع" },
+      { draw: 434, date: "2026-12-03", numbers: [2, 5, 14, 16, 23, 24], jackpot: "101,450,342 د.ع" },
+      { draw: 433, date: "2026-11-30", numbers: [6, 14, 16, 24, 26, 28], jackpot: "99,876,176 د.ع" },
+      { draw: 432, date: "2026-11-26", numbers: [1, 11, 16, 18, 19, 22], jackpot: "98,072,898 د.ع" },
+      { draw: 431, date: "2026-11-23", numbers: [6, 16, 17, 19, 24, 29], jackpot: "96,613,175 د.ع" },
+      { draw: 430, date: "2026-11-19", numbers: [6, 8, 10, 18, 19, 24], jackpot: "95,096,905 د.ع" }
+    ];
+
+    function validateNumbersArray(arr) {
+      if (!Array.isArray(arr) || arr.length !== 6) return null;
+      const nums = arr.map(Number);
+      if (nums.some(n => !Number.isInteger(n) || n < 1 || n > 29)) return null;
+      const unique = [...new Set(nums)];
+      return unique.length === 6 ? unique.sort((a, b) => a - b) : null;
+    }
+
+    function sanitizeDraw(item) {
+      if (!item || typeof item !== "object") return null;
+      const draw = Number(item.draw);
+      if (!Number.isInteger(draw) || draw <= 0) return null;
+      const date = typeof item.date === "string" ? item.date.trim() : "";
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+      const numbers = validateNumbersArray(item.numbers);
+      if (!numbers) return null;
+      const jackpot = typeof item.jackpot === "string" ? item.jackpot.trim().slice(0, 60) : "";
+      return { draw, date, numbers, jackpot };
+    }
+
+    function sanitizeTicket(item, idx = 0) {
+      if (!item || typeof item !== "object") return null;
+      const numbers = validateNumbersArray(item.numbers);
+      if (!numbers) return null;
+      const label = typeof item.label === "string" && item.label.trim() ? item.label.trim().slice(0, 60) : `تذكرة #${idx + 1}`;
+      const id = typeof item.id === "string" && item.id.trim() ? item.id.trim().slice(0, 40) : `t-${Date.now()}-${idx}`;
+      return { id, label, numbers };
+    }
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : structuredClone(fallback);
+      } catch {
+        return structuredClone(fallback);
+      }
+    }
+
+    let draws = loadJson(DRAWS_KEY, SEED_DRAWS).map(sanitizeDraw).filter(Boolean);
+    if (!draws.length) draws = structuredClone(SEED_DRAWS);
+    try {
+      if (!localStorage.getItem("loto29_added440")) {
+        if (!draws.some(d => d.draw === 440)) draws.push(sanitizeDraw(SEED_DRAWS[0]));
+        localStorage.setItem("loto29_draws_v1", JSON.stringify(draws));
+        localStorage.setItem("loto29_added440", "1");
+      }
+    } catch {}
+    let wallet = loadJson(WALLET_KEY, [{ id: "t-seed-1", label: "تذكرة متابعة #1", numbers: [6, 16, 19, 24, 25, 29] }]).map((t, i) => sanitizeTicket(t, i)).filter(Boolean);
+    let prefs = Object.assign({ feedUrl: "./latest-draws.json", reminder: true, matchAlert: true, lastReminderKey: "" }, loadJson(PREFS_KEY, {}));
+    let pickedNumbers = [];
+    let currentTicket = [];
+
+    function saveDraws() { localStorage.setItem(DRAWS_KEY, JSON.stringify(draws)); }
+    function saveWallet() { localStorage.setItem(WALLET_KEY, JSON.stringify(wallet)); }
+    function savePrefs() { localStorage.setItem(PREFS_KEY, JSON.stringify(prefs)); }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    const syncStatusEl = document.getElementById("syncStatus");
+    function setSyncMessage(msg, type = "") {
+      if (!syncStatusEl) return;
+      syncStatusEl.className = type ? `notice ${type}` : "notice";
+      syncStatusEl.textContent = msg;
+    }
+
+    function updateNotifStatus() {
+      if (!("Notification" in window)) {
+        setSyncMessage("هذا المتصفح لا يدعم Notification API.", "err");
+        return;
+      }
+      const p = Notification.permission;
+      setSyncMessage(`حالة الإشعارات: ${p === "granted" ? "مفعّلة" : p === "denied" ? "مرفوضة من المتصفح" : "بانتظار الإذن"}`, p === "granted" ? "ok" : "");
+    }
+
+    async function sendLocalNotification(title, body) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      const opts = { body, dir: "rtl", lang: "ar" };
+      try {
+        const reg = await navigator.serviceWorker?.getRegistration();
+        if (reg?.active) await reg.showNotification(title, opts);
+        else new Notification(title, opts);
+        return true;
+      } catch { return false; }
+    }
+    function unusedNotification(title, body) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      new Notification(title, { body, dir: "rtl", lang: "ar" });
+      return true;
+    }
+
+    function checkDrawMatchesForNewDraws(newDraws) {
+      if (!prefs.matchAlert || !newDraws.length || !wallet.length) return;
+      const hitsSummary = [];
+      for (const d of newDraws) {
+        for (const t of wallet) {
+          const hits = t.numbers.filter(n => d.numbers.includes(n)).length;
+          if (hits >= 3) hitsSummary.push(`${t.label}: ${hits}/6 في سحبة #${d.draw}`);
+        }
+      }
+      if (hitsSummary.length) {
+        sendLocalNotification("تطابق في محفظة لوتو 29", hitsSummary.slice(0, 3).join(" | "));
+      }
+    }
+
+    function checkScheduleReminder() {
+      if (!prefs.reminder) return;
+      const now = new Date();
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Baghdad",
+        weekday: "short",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit"
+      }).formatToParts(now);
+      const map = Object.fromEntries(parts.map(p => [p.type, p.value]));
+      const isDrawDay = map.weekday === "Mon" || map.weekday === "Thu";
+      const key = `${map.year}-${map.month}-${map.day}`;
+      if (isDrawDay && map.hour === "20" && Number(map.minute) >= 50 && prefs.lastReminderKey !== key) {
+        prefs.lastReminderKey = key;
+        savePrefs();
+        sendLocalNotification("موعد سحب لوتو العراق 29", "بدأ السحب الآن الساعة 8:50 مساءً بتوقيت بغداد.");
+      }
+    }
+
+    async function syncFromFeed() {
+      const url = document.getElementById("feedUrl").value.trim() || "./latest-draws.json";
+      prefs.feedUrl = url;
+      savePrefs();
+      setSyncMessage("جاري جلب البيانات من المصدر...");
+      try {
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const raw = await res.json();
+        const list = Array.isArray(raw) ? raw : (Array.isArray(raw?.draws) ? raw.draws : null);
+        if (!list) throw new Error("صيغة JSON غير متوافقة.");
+        const valid = list.map(sanitizeDraw).filter(Boolean);
+        if (!valid.length) throw new Error("لا توجد سحوبات صالحة في الملف.");
+
+        const existingMap = new Map(draws.map(d => [d.draw, d]));
+        const addedOrUpdated = [];
+        for (const d of valid) {
+          const prev = existingMap.get(d.draw);
+          if (!prev || JSON.stringify(prev.numbers) !== JSON.stringify(d.numbers)) {
+            addedOrUpdated.push(d);
+          }
+          existingMap.set(d.draw, d);
+        }
+        draws = [...existingMap.values()];
+        saveDraws();
+        renderAll();
+
+        if (addedOrUpdated.length) {
+          sendLocalNotification("تحديث لوتو العراق 29", `تم دمج ${addedOrUpdated.length} سحبة جديدة/محدثة.`);
+          checkDrawMatchesForNewDraws(addedOrUpdated);
+        }
+        setSyncMessage(`تمت المزامنة (${valid.length} سحبة في الملف، ${addedOrUpdated.length} جديدة/محدثة).`, "ok");
+      } catch (err) {
+        setSyncMessage(`تعذر الجلب الخلفي (${err.message}). تأكد من وجود latest-draws.json على نفس الخادم أو استورد JSON يدوياً.`, "err");
+      }
+    }
+
+    function populateFilterNumbers() {
+      const sel = document.getElementById("filterNum");
+      for (let n = 1; n <= 29; n++) {
+        const opt = document.createElement("option");
+        opt.value = String(n);
+        opt.textContent = `يحتوي على الرقم ${n}`;
+        sel.appendChild(opt);
+      }
+    }
+
+    function evaluateTicketAgainstDraws(numbers) {
+      const summary = draws.map(d => ({ draw: d.draw, count: d.numbers.filter(n => numbers.includes(n)).length, hits: d.numbers.filter(n => numbers.includes(n)) }))
+        .sort((a, b) => b.count - a.count || b.draw - a.draw);
+      return { best: summary[0] || { draw: null, count: 0, hits: [] }, match3Plus: summary.filter(s => s.count >= 3).length };
+    }
+
+    function renderPicker() {
+      document.getElementById("pickerGrid").innerHTML = Array.from({ length: 29 }, (_, i) => i + 1)
+        .map(n => `<button type="button" class="pick-btn ${pickedNumbers.includes(n) ? "selected" : ""}" onclick="togglePick(${n})">${n}</button>`).join("");
+      document.getElementById("pickedCount").textContent = pickedNumbers.length;
+      document.getElementById("saveTicketBtn").disabled = pickedNumbers.length !== 6;
+    }
+    window.togglePick = num => {
+      if (pickedNumbers.includes(num)) pickedNumbers = pickedNumbers.filter(n => n !== num);
+      else if (pickedNumbers.length < 6) pickedNumbers = [...pickedNumbers, num].sort((a, b) => a - b);
+      renderPicker();
+    };
+
+    function renderWallet() {
+      document.getElementById("walletCount").textContent = wallet.length;
+      const body = document.getElementById("walletBody");
+      if (!wallet.length) {
+        body.innerHTML = `<tr><td colspan="5" style="color:var(--muted);text-align:center;">لا توجد تذاكر محفوظة.</td></tr>`;
+        return;
+      }
+      body.innerHTML = wallet.map(t => {
+        const { best, match3Plus } = evaluateTicketAgainstDraws(t.numbers);
+        const hitsSet = new Set(best.hits || []);
+        const badge = best.count >= 3 ? `<span class="badge">${best.count}/6 في #${best.draw}</span>` : `<span class="badge muted">${best.count}/6 في #${best.draw || "—"}</span>`;
+        return `<tr>
+          <td><strong>${escapeHtml(t.label)}</strong></td>
+          <td>${t.numbers.map(n => `<span class="badge ${hitsSet.has(n) ? "" : "muted"}">${n}</span>`).join(" ")}</td>
+          <td>${badge}</td>
+          <td>${match3Plus ? `<span class="badge warn">${match3Plus} سحبة</span>` : "0"}</td>
+          <td><button class="danger" data-id="${escapeHtml(t.id)}" style="padding:4px 10px;font-size:0.8rem;">حذف</button></td>
+        </tr>`;
+      }).join("");
+    }
+    document.getElementById("walletBody").addEventListener("click", e => {
+      const id = e.target.closest("button[data-id]")?.dataset.id;
+      if (!id || !confirm("حذف هذه التذكرة؟")) return;
+      wallet = wallet.filter(t => t.id !== id); saveWallet(); renderWallet();
+    });
+
+    function computeFrequency() {
+      const freq = Object.fromEntries(Array.from({ length: 29 }, (_, i) => [i + 1, 0]));
+      for (const d of draws) for (const n of d.numbers) freq[n]++;
+      return freq;
+    }
+
+    function renderParityStats() {
+      let even = 0, odd = 0;
+      for (const d of draws) for (const n of d.numbers) (n % 2 === 0 ? even++ : odd++);
+      const total = even + odd || 1;
+      const evenPct = ((even / total) * 100).toFixed(1);
+      const oddPct = ((odd / total) * 100).toFixed(1);
+      document.getElementById("evenSummary").textContent = `${even} (${evenPct}%)`;
+      document.getElementById("oddSummary").textContent = `${odd} (${oddPct}%)`;
+      document.getElementById("evenAvg").textContent = draws.length ? (even / draws.length).toFixed(2) : "0.00";
+      document.getElementById("oddAvg").textContent = draws.length ? (odd / draws.length).toFixed(2) : "0.00";
+      document.getElementById("evenBar").style.width = `${evenPct}%`;
+      document.getElementById("oddBar").style.width = `${oddPct}%`;
+    }
+
+    function renderFrequency() {
+      const freq = computeFrequency();
+      const maxCount = Math.max(...Object.values(freq), 0);
+      const safeMax = Math.max(maxCount, 1);
+      document.getElementById("drawsCount").textContent = draws.length;
+      const svg = document.getElementById("freqChart");
+      let markup = `<line x1="32" y1="206" x2="854" y2="206" stroke="#475569" stroke-width="1.2" />`;
+      for (let n = 1; n <= 29; n++) {
+        const count = freq[n] || 0;
+        const h = (count / safeMax) * 182;
+        const x = 32 + (n - 1) * (822 / 29) + 4;
+        const y = 206 - h;
+        const fill = count === maxCount && maxCount > 0 ? "#10b981" : (n % 2 === 0 ? "#38bdf8" : "#f59e0b");
+        markup += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="18" height="${h.toFixed(1)}" rx="3" fill="${fill}"><title>الرقم ${n}: ${count}</title></rect>
+          <text x="${(x + 9).toFixed(1)}" y="${(y - 5).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="10">${count}</text>
+          <text x="${(x + 9).toFixed(1)}" y="228" text-anchor="middle" fill="#94a3b8" font-size="10">${n}</text>`;
+      }
+      svg.innerHTML = markup;
+      document.getElementById("freqGrid").innerHTML = Object.entries(freq).map(([num, count]) =>
+        `<div class="freq-box ${count === maxCount && maxCount > 0 ? "top" : ""}"><div class="freq-num">${num}</div><div class="freq-count">${count} مرة</div></div>`
+      ).join("");
+    }
+
+    function renderDraws() {
+      const q = document.getElementById("searchInput").value.trim().toLowerCase();
+      const numFilter = Number(document.getElementById("filterNum").value || 0);
+      const parity = document.getElementById("filterParity").value;
+      const filtered = [...draws].sort((a, b) => b.draw - a.draw).filter(d => {
+        if (q && !`${d.draw} ${d.date} ${d.jackpot}`.toLowerCase().includes(q)) return false;
+        if (numFilter && !d.numbers.includes(numFilter)) return false;
+        const even = d.numbers.filter(n => n % 2 === 0).length;
+        if (parity === "even-heavy" && even < 4) return false;
+        if (parity === "odd-heavy" && even > 2) return false;
+        if (parity === "balanced" && even !== 3) return false;
+        return true;
+      });
+      document.getElementById("filteredCount").textContent = filtered.length;
+      document.getElementById("totalDrawsLabel").textContent = draws.length;
+      document.getElementById("drawsBody").innerHTML = filtered.length ? filtered.map(d => {
+        const even = d.numbers.filter(n => n % 2 === 0).length;
+        return `<tr><td><strong>#${d.draw}</strong></td><td>${d.date}</td><td>${d.numbers.map(n => `<span class="badge">${n}</span>`).join(" ")}</td><td>${even} زوجي / ${6 - even} فردي</td><td>${escapeHtml(d.jackpot || "—")}</td><td><button class="danger" onclick="deleteDraw(${d.draw})" style="padding:4px 10px;font-size:0.8rem;">حذف</button></td></tr>`;
+      }).join("") : `<tr><td colspan="6" style="color:var(--muted);text-align:center;">لا توجد نتائج مطابقة.</td></tr>`;
+    }
+    window.deleteDraw = drawNo => { if (!confirm("حذف هذه السحبة؟")) return; draws = draws.filter(d => d.draw !== drawNo); saveDraws(); renderAll(); };
+
+    function pickFromPool(pool, count, weights = null) {
+      const available = [...pool], chosen = [];
+      while (chosen.length < count && available.length) {
+        let idx = 0;
+        if (!weights) idx = Math.floor(Math.random() * available.length);
+        else {
+          const totalW = available.reduce((acc, n) => acc + (weights[n] || 1), 0);
+          let r = Math.random() * totalW;
+          for (let i = 0; i < available.length; i++) { r -= (weights[available[i]] || 1); if (r <= 0) { idx = i; break; } }
+        }
+        chosen.push(available.splice(idx, 1)[0]);
+      }
+      return chosen;
+    }
+
+    function generateTicket() {
+      const mode = document.getElementById("mode").value;
+      const all = Array.from({ length: 29 }, (_, i) => i + 1);
+      if (mode === "balanced") currentTicket = [...pickFromPool(all.filter(n => n <= 15), 3), ...pickFromPool(all.filter(n => n >= 16), 3)].sort((a, b) => a - b);
+      else if (mode === "hot") {
+        const freq = computeFrequency();
+        const weights = Object.fromEntries(all.map(n => [n, 1 + (freq[n] || 0) * 1.5]));
+        currentTicket = pickFromPool(all, 6, weights).sort((a, b) => a - b);
+      } else currentTicket = pickFromPool(all, 6).sort((a, b) => a - b);
+      document.getElementById("genBalls").innerHTML = currentTicket.map(n => `<span class="ball">${n}</span>`).join("");
+      document.getElementById("checkResult").textContent = "";
+    }
+
+    // PWA Install & Safari Hint
+    let deferredInstallPrompt = null;
+    const installBtn = document.getElementById("installPwaBtn");
+    const safariHint = document.getElementById("safariInstallHint");
+
+    function isStandaloneMode() {
+      return window.matchMedia("(display-mode: standalone)").matches || window.navigator.standalone === true;
+    }
+    function isSafariBrowser() {
+      const ua = navigator.userAgent;
+      return /AppleWebKit/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|Chrome|Android/i.test(ua);
+    }
+    function syncInstallUi() {
+      if (!installBtn || !safariHint) return;
+      if (isStandaloneMode()) {
+        installBtn.hidden = true;
+        safariHint.classList.remove("show");
+        return;
+      }
+      if (deferredInstallPrompt) {
+        installBtn.hidden = false;
+        safariHint.classList.remove("show");
+      } else if (isSafariBrowser()) {
+        installBtn.hidden = true;
+        safariHint.classList.add("show");
+      } else {
+        installBtn.hidden = true;
+      }
+    }
+
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      deferredInstallPrompt = event;
+      syncInstallUi();
+    });
+    installBtn?.addEventListener("click", async () => {
+      if (!deferredInstallPrompt) return;
+      installBtn.disabled = true;
+      try {
+        deferredInstallPrompt.prompt();
+        const { outcome } = await deferredInstallPrompt.userChoice;
+        if (outcome === "accepted") deferredInstallPrompt = null;
+      } finally {
+        installBtn.disabled = false;
+        syncInstallUi();
+      }
+    });
+    window.addEventListener("appinstalled", () => {
+      deferredInstallPrompt = null;
+      syncInstallUi();
+    });
+
+    // Service Worker Update Banner, Version & Manual Check
+    let swRegistration = null;
+    let waitingWorker = null;
+    let isReloadingForSw = false;
+    const updateBanner = document.getElementById("swUpdateBanner");
+    const reloadUpdateBtn = document.getElementById("reloadUpdateBtn");
+    const checkUpdateBtn = document.getElementById("checkUpdateBtn");
+    const swVersionBadge = document.getElementById("swVersionBadge");
+
+    function showSwUpdateBanner(worker) {
+      waitingWorker = worker;
+      if (updateBanner) updateBanner.classList.add("show");
+    }
+
+    function querySwVersion(worker) {
+      return new Promise(resolve => {
+        if (!worker || !("MessageChannel" in window)) return resolve(null);
+        const channel = new MessageChannel();
+        const timer = setTimeout(() => resolve(null), 1500);
+        channel.port1.onmessage = e => {
+          clearTimeout(timer);
+          resolve(e.data?.version || null);
+        };
+        worker.postMessage({ type: "GET_VERSION" }, [channel.port2]);
+      });
+    }
+
+    async function refreshSwVersionBadge() {
+      if (!swVersionBadge || !("serviceWorker" in navigator)) return;
+      const activeWorker = navigator.serviceWorker.controller || swRegistration?.active;
+      if (!activeWorker) {
+        swVersionBadge.textContent = "غير نشط";
+        return;
+      }
+      const ver = await querySwVersion(activeWorker);
+      swVersionBadge.textContent = ver || "مفعّل";
+    }
+
+    function attachUpdateListeners(reg) {
+      swRegistration = reg;
+      if (reg.waiting) showSwUpdateBanner(reg.waiting);
+      reg.addEventListener("updatefound", () => {
+        const installing = reg.installing;
+        if (!installing) return;
+        installing.addEventListener("statechange", () => {
+          if (installing.state === "installed" && navigator.serviceWorker.controller) {
+            showSwUpdateBanner(installing);
+            setSyncMessage("تم تنزيل نسخة جديدة؛ اضغط «إعادة تحميل لتطبيق التحديث».", "ok");
+          }
+        });
+      });
+    }
+
+    reloadUpdateBtn?.addEventListener("click", () => {
+      if (!waitingWorker) return;
+      reloadUpdateBtn.disabled = true;
+      reloadUpdateBtn.textContent = "جاري التحديث...";
+      waitingWorker.postMessage({ type: "SKIP_WAITING" });
+    });
+
+    checkUpdateBtn?.addEventListener("click", async () => {
+      if (!("serviceWorker" in navigator)) {
+        setSyncMessage("هذا المتصفح لا يدعم Service Worker.", "err");
+        return;
+      }
+      checkUpdateBtn.disabled = true;
+      checkUpdateBtn.textContent = "جاري الفحص...";
+      try {
+        const reg = swRegistration || (await navigator.serviceWorker.getRegistration("./sw.js")) || (await navigator.serviceWorker.register("./sw.js"));
+        attachUpdateListeners(reg);
+        await reg.update();
+        await refreshSwVersionBadge();
+        if (reg.waiting) {
+          showSwUpdateBanner(reg.waiting);
+          setSyncMessage("يوجد تحديث جاهز للتطبيق.", "ok");
+        } else if (reg.installing) {
+          setSyncMessage("تم العثور على تحديث وجاري تنزيله...", "");
+        } else {
+          setSyncMessage("أنت تستخدم أحدث إصدار متاح من Service Worker.", "ok");
+        }
+      } catch {
+        setSyncMessage("تعذر فحص التحديثات؛ تحقق من الاتصال أو الخادم.", "err");
+      } finally {
+        checkUpdateBtn.disabled = false;
+        checkUpdateBtn.textContent = "فحص التحديث يدوياً";
+      }
+    });
+
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        refreshSwVersionBadge();
+        if (isReloadingForSw) return;
+        isReloadingForSw = true;
+        window.location.reload();
+      });
+      window.addEventListener("load", async () => {
+        syncInstallUi();
+        try {
+          const reg = await navigator.serviceWorker.register("./sw.js");
+          attachUpdateListeners(reg);
+          await refreshSwVersionBadge();
+          setInterval(() => reg.update().catch(() => {}), 60 * 60 * 1000);
+        } catch {
+          if (swVersionBadge) swVersionBadge.textContent = "غير متاح";
+        }
+      });
+    }
+
+    // Events
+    document.getElementById("reqPermBtn").addEventListener("click", async () => {
+      if (!("Notification" in window)) return;
+      await Notification.requestPermission();
+      updateNotifStatus();
+    });
+    document.getElementById("testNotifBtn").addEventListener("click", async () => {
+      if (!(await sendLocalNotification("اختبار لوتو العراق 29", "الإشعارات المحلية تعمل بنجاح."))) {
+        alert("يرجى تفعيل إذن الإشعارات أولاً.");
+      }
+    });
+    document.getElementById("syncFeedBtn").addEventListener("click", syncFromFeed);
+    document.getElementById("reminderChk").addEventListener("change", e => { prefs.reminder = e.target.checked; savePrefs(); });
+    document.getElementById("matchAlertChk").addEventListener("change", e => { prefs.matchAlert = e.target.checked; savePrefs(); });
+    document.getElementById("genBtn").addEventListener("click", generateTicket);
+    document.getElementById("useGenInPickerBtn").addEventListener("click", () => { if (currentTicket.length) { pickedNumbers = [...currentTicket]; renderPicker(); } });
+    document.getElementById("checkBtn").addEventListener("click", () => {
+      if (!currentTicket.length) generateTicket();
+      const { best, match3Plus } = evaluateTicketAgainstDraws(currentTicket);
+      document.getElementById("genBalls").innerHTML = currentTicket.map(n => `<span class="ball ${(best.hits || []).includes(n) ? "hit" : ""}">${n}</span>`).join("");
+      document.getElementById("checkResult").textContent = best.draw ? `أعلى تطابق: ${best.count}/6 في #${best.draw} — سحبات 3+: ${match3Plus}` : "لا توجد سحوبات.";
+    });
+    document.getElementById("clearPickerBtn").addEventListener("click", () => { pickedNumbers = []; renderPicker(); });
+    document.getElementById("saveTicketBtn").addEventListener("click", () => {
+      if (pickedNumbers.length !== 6) return;
+      const label = document.getElementById("ticketLabel").value.trim() || `تذكرة #${wallet.length + 1}`;
+      wallet.unshift({ id: `t-${Date.now()}`, label, numbers: [...pickedNumbers] });
+      saveWallet();
+      document.getElementById("ticketLabel").value = "";
+      pickedNumbers = [];
+      renderPicker();
+      renderWallet();
+    });
+    document.getElementById("clearWalletBtn").addEventListener("click", () => { if (!confirm("تفريغ المحفظة كلها؟")) return; wallet = []; saveWallet(); renderWallet(); });
+    document.getElementById("drawForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const candidate = sanitizeDraw({
+        draw: Number(document.getElementById("drawNo").value),
+        date: document.getElementById("drawDate").value,
+        numbers: document.getElementById("drawNums").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim().split(/[\s,،\-]+/).map(Number),
+        jackpot: document.getElementById("jackpot").value.trim()
+      });
+      const st = document.getElementById("drawFormStatus");
+      if (!candidate) { st.className = "notice err"; st.textContent = "بيانات غير صالحة."; return; }
+      draws = [...draws.filter(d => d.draw !== candidate.draw), candidate];
+      saveDraws();
+      e.target.reset();
+      st.className = "notice ok";
+      st.textContent = `تم حفظ السحبة #${candidate.draw}.`;
+      renderAll();
+      checkDrawMatchesForNewDraws([candidate]);
+    });
+    document.getElementById("searchInput").addEventListener("input", renderDraws);
+    document.getElementById("filterNum").addEventListener("change", renderDraws);
+    document.getElementById("filterParity").addEventListener("change", renderDraws);
+    document.getElementById("clearFiltersBtn").addEventListener("click", () => {
+      document.getElementById("searchInput").value = "";
+      document.getElementById("filterNum").value = "";
+      document.getElementById("filterParity").value = "all";
+      renderDraws();
+    });
+    document.getElementById("exportBtn").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify({ version: 1, draws, wallet }, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a"); a.href = url; a.download = "loto29-backup.json"; a.click(); URL.revokeObjectURL(url);
+    });
+    document.getElementById("importTrigger").addEventListener("click", () => document.getElementById("importFile").click());
+    document.getElementById("importFile").addEventListener("change", async e => {
+      const file = e.target.files?.[0]; if (!file) return;
+      const mergeMode = document.getElementById("mergeImportChk").checked;
+      const st = document.getElementById("importStatus");
+      try {
+        const raw = JSON.parse(await file.text());
+        const list = Array.isArray(raw) ? raw : raw?.draws;
+        const valid = (list || []).map(sanitizeDraw).filter(Boolean);
+        if (!valid.length) throw new Error("لا توجد سحوبات صالحة.");
+        if (Array.isArray(raw?.wallet)) {
+          const tickets = new Map((mergeMode ? wallet : []).map(t => [t.id, t]));
+          raw.wallet.map((t, i) => sanitizeTicket(t, i)).filter(Boolean).forEach(t => tickets.set(t.id, t));
+          wallet = [...tickets.values()];
+          saveWallet();
+        }
+        const map = mergeMode ? new Map(draws.map(d => [d.draw, d])) : new Map();
+        for (const d of valid) map.set(d.draw, d);
+        draws = [...map.values()];
+        saveDraws();
+        st.className = "notice ok";
+        st.textContent = `تم ${mergeMode ? "دمج" : "استبدال"} ${valid.length} سحبة.`;
+        renderAll();
+        checkDrawMatchesForNewDraws(valid);
+      } catch (err) {
+        st.className = "notice err";
+        st.textContent = err.message;
+      } finally { e.target.value = ""; }
+    });
+    document.getElementById("resetDefaultBtn").addEventListener("click", () => { if (!confirm("استبدال السجل بالعينة؟")) return; draws = structuredClone(SEED_DRAWS); saveDraws(); renderAll(); });
+
+    function renderAll() { renderParityStats(); renderFrequency(); renderDraws(); renderWallet(); }
+
+    document.getElementById("feedUrl").value = prefs.feedUrl;
+    document.getElementById("reminderChk").checked = Boolean(prefs.reminder);
+    document.getElementById("matchAlertChk").checked = Boolean(prefs.matchAlert);
+    populateFilterNumbers();
+    renderPicker();
+    generateTicket();
+    renderAll();
+    updateNotifStatus();
+    setInterval(checkScheduleReminder, 30000);
+  </script>
+<script src="./features.js"></script>
+</body>
+</html>
+
