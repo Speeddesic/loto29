@@ -87,6 +87,46 @@
     saveMoney();
   };
 
+  // النسخ الاحتياطي: يشمل ربط التذاكر وسجل المصروف
+  const oldExport = $("exportBtn"), exportBtn = oldExport.cloneNode(true);
+  oldExport.replaceWith(exportBtn);
+  exportBtn.onclick = () => {
+    const blob = new Blob([JSON.stringify({ version: 2, draws, wallet, links, money }, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "loto29-backup.json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+  };
+
+  $("importFile").addEventListener("change", async e => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    const merge = $("mergeImportChk").checked;
+    let raw;
+    try { raw = JSON.parse(await file.text()); } catch { return; }
+    if (raw?.links && typeof raw.links === "object") {
+      const valid = Object.fromEntries(Object.entries(raw.links).filter(([, n]) => Number.isInteger(n) && n > 0));
+      links = merge ? { ...links, ...valid } : valid;
+      localStorage.setItem(LINK_KEY, JSON.stringify(links));
+      renderLinks();
+    }
+    if (Array.isArray(raw?.money)) {
+      const valid = raw.money.filter(x => x && typeof x.date === "string" && x.cost >= 0 && x.win >= 0)
+        .map(x => ({ date: x.date, cost: Number(x.cost), win: Number(x.win) }));
+      if (merge) {
+        // لا تكرر القيود الموجودة أصلاً
+        const left = money.map(x => JSON.stringify(x));
+        for (const x of valid) {
+          const i = left.indexOf(JSON.stringify(x));
+          if (i >= 0) left.splice(i, 1);
+          else money.push(x);
+        }
+      } else money = valid;
+      saveMoney();
+    }
+  });
+
   // تحديث الروابط كلما تغيرت المحفظة
   new MutationObserver(renderLinks).observe($("walletBody"), { childList: true });
   renderLinks();
