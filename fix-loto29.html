@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>إصلاح متابع لوتو 29</title>
+<style>:root{color-scheme:light dark}body{font-family:system-ui,sans-serif;max-width:480px;margin:auto;padding:24px;line-height:1.8}input,a{display:block;margin:16px 0;font-size:1rem}</style>
+</head>
+<body>
+<h1>إصلاح متابع لوتو 29</h1>
+<p>اختر ملف HTML الأصلي، ثم نزّل النسخة المصلحة. احتفظ بالأصل كنسخة احتياطية.</p>
+<input type="file" id="f" accept=".html,.htm,text/html">
+<p id="msg"></p>
+<a id="out" hidden download="index.html">تنزيل index.html المصلح</a>
+<script>
+const R = String.raw;
+const fixes = [
+["الإشعارات", 'function sendLocalNotification(title, body) {',
+R`async function sendLocalNotification(title, body) {
+      if (!("Notification" in window) || Notification.permission !== "granted") return false;
+      const opts = { body, dir: "rtl", lang: "ar" };
+      try {
+        const reg = await navigator.serviceWorker?.getRegistration();
+        if (reg?.active) await reg.showNotification(title, opts);
+        else new Notification(title, opts);
+        return true;
+      } catch { return false; }
+    }
+    function unusedNotification(title, body) {`],
+["زر التجربة", 'getElementById("testNotifBtn").addEventListener("click", () => {', 'getElementById("testNotifBtn").addEventListener("click", async () => {'],
+["انتظار الإشعار", 'if (!sendLocalNotification("اختبار لوتو العراق 29", "الإشعارات المحلية تعمل بنجاح.")) {', 'if (!(await sendLocalNotification("اختبار لوتو العراق 29", "الإشعارات المحلية تعمل بنجاح."))) {'],
+["الأرقام العربية", R`numbers: document.getElementById("drawNums").value.split(/[\s,،\-]+/).map(Number),`,
+R`numbers: document.getElementById("drawNums").value.replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d)).trim().split(/[\s,،\-]+/).map(Number),`],
+["زر حذف التذكرة", R`onclick="deleteTicket('${'$'}{escapeHtml(t.id)}')"`.replace("${'$'}", "$"), 'data-id="$' + '{escapeHtml(t.id)}"'],
+["تأكيد حذف التذكرة", 'window.deleteTicket = id => { wallet = wallet.filter(t => t.id !== id); saveWallet(); renderWallet(); };',
+R`document.getElementById("walletBody").addEventListener("click", e => {
+      const id = e.target.closest("button[data-id]")?.dataset.id;
+      if (!id || !confirm("حذف هذه التذكرة؟")) return;
+      wallet = wallet.filter(t => t.id !== id); saveWallet(); renderWallet();
+    });`],
+["تأكيد حذف السحبة", 'window.deleteDraw = drawNo => { ', 'window.deleteDraw = drawNo => { if (!confirm("حذف هذه السحبة؟")) return; '],
+["تأكيد تفريغ المحفظة", 'getElementById("clearWalletBtn").addEventListener("click", () => { ', 'getElementById("clearWalletBtn").addEventListener("click", () => { if (!confirm("تفريغ المحفظة كلها؟")) return; '],
+["تأكيد استعادة العينة", 'getElementById("resetDefaultBtn").addEventListener("click", () => { ', 'getElementById("resetDefaultBtn").addEventListener("click", () => { if (!confirm("استبدال السجل بالعينة؟")) return; '],
+["التذكير", 'map.minute === "50"', 'Number(map.minute) >= 50'],
+["استيراد المحفظة", 'if (!valid.length) throw new Error("لا توجد سحوبات صالحة.");',
+R`if (!valid.length) throw new Error("لا توجد سحوبات صالحة.");
+        if (Array.isArray(raw?.wallet)) {
+          const tickets = new Map((mergeMode ? wallet : []).map(t => [t.id, t]));
+          raw.wallet.map((t, i) => sanitizeTicket(t, i)).filter(Boolean).forEach(t => tickets.set(t.id, t));
+          wallet = [...tickets.values()];
+          saveWallet();
+        }`],
+["السحبة 440 في العينة", 'const SEED_DRAWS = [', 'const SEED_DRAWS = [\n      { draw: 440, date: "2026-12-24", numbers: [2, 4, 11, 14, 21, 25] },'],
+["السحبة 440 للبيانات المحفوظة", 'if (!draws.length) draws = structuredClone(SEED_DRAWS);',
+R`if (!draws.length) draws = structuredClone(SEED_DRAWS);
+    try {
+      if (!localStorage.getItem("loto29_added440")) {
+        if (!draws.some(d => d.draw === 440)) draws.push(sanitizeDraw(SEED_DRAWS[0]));
+        localStorage.setItem("loto29_draws_v1", JSON.stringify(draws));
+        localStorage.setItem("loto29_added440", "1");
+      }
+    } catch {}`],
+["عنوان زر العينة", '(430–439)', '(430–440)'],
+["المزايا الجديدة", '</bo' + 'dy>', '<scr' + 'ipt src="./features.js"></scr' + 'ipt>\n</bo' + 'dy>'],
+["تنبيه وضع التكرار", 'يميل للأكثر تكراراً في السجل', 'يميل للأكثر تكراراً (لا يزيد فرصة الفوز)']
+];
+function patch(src) {
+  let s = src.replace(/\r\n/g, "\n"), failed = [];
+  for (const [name, from, to] of fixes) {
+    const parts = s.split(from);
+    if (parts.length !== 2) failed.push(name); else s = parts.join(to);
+  }
+  return { s, failed };
+}
+document.getElementById("f").addEventListener("change", async e => {
+  const file = e.target.files[0]; if (!file) return;
+  const { s, failed } = patch(await file.text());
+  const out = document.getElementById("out");
+  out.hidden = failed.length > 0;
+  document.getElementById("msg").textContent = failed.length
+    ? "لم يُنشأ الملف. تعذّر تطبيق: " + failed.join("، ")
+    : "تم تطبيق " + fixes.length + " تعديلاً.";
+  if (!failed.length) out.href = URL.createObjectURL(new Blob([s], { type: "text/html" }));
+});
+</script>
+</body>
+</html>
